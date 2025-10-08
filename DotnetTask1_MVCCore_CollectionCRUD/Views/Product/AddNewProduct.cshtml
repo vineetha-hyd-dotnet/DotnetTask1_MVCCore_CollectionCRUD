@@ -1,0 +1,49 @@
+﻿@model Product
+
+<form asp-action="AddNewProduct" asp-controller="Product" method="post">
+    <table>
+        <tr>
+            <td style="padding: 5px;">
+                <label asp-for="Id">Enter Product ID:</label>
+            </td>
+            <td>
+                <input asp-for="Id" />
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;">
+                <label asp-for="Name">Enter Product Name:</label>
+            </td>
+            <td>
+                <input asp-for="Name" />
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;">
+                <label asp-for="Id">Enter Product Price:</label>
+            </td>
+            <td>
+                <input asp-for="Price" />
+            </td>
+        </tr>
+        <tr>
+            <td style="padding: 5px;">
+                <button type="submit">Submit</button>
+            </td>
+        </tr>
+    </table>
+</form>
+<br />
+@if (Model != null)
+{
+    <p><strong>Product Details</strong></p>
+    <label asp-for="Id">Product ID: @Model.Id</label>
+    <br />
+    <label asp-for="Name">Product Name: @Model.Name</label>
+    <br />
+    <label asp-for="Price">Product Price: @Model.Price</label>
+    <br />
+    <p><strong>Product successfully added!</strong></p>
+}
+<br />
+<a asp-action="Index" asp-controller="Product">Back to Home</a>
